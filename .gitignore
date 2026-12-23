@@ -1,0 +1,14 @@
+.env
+backend/.env
+backend/.env.testing
+backend/vendor/
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/bootstrap/cache/*.php
+backend/.phpunit.cache/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+test-results/

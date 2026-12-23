@@ -1,0 +1,1 @@
+CREATE DATABASE social_deduction_test OWNER social_deduction;

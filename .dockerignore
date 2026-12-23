@@ -1,0 +1,13 @@
+**/node_modules
+**/vendor
+**/.env
+**/.env.testing
+**/.phpunit.cache
+**/storage/logs/*
+**/storage/framework/cache/data/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+**/bootstrap/cache/*.php
+.git
+frontend/dist
+test-results

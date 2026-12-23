@@ -1,0 +1,1 @@
+<template><section class="panel empty-state"><i class="bi bi-signpost-split"></i><h1>Страница не найдена</h1><p>Возможно, адрес изменился или расчёт был удалён.</p><RouterLink to="/" class="btn btn-primary">К новому расчёту</RouterLink></section></template>

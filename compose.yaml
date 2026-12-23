@@ -1,0 +1,82 @@
+name: social-deduction
+x-app-env: &app-env
+  APP_NAME: Вычет
+  APP_ENV: local
+  APP_DEBUG: "false"
+  APP_KEY: ${APP_KEY:?Запустите scripts/setup.ps1 или scripts/setup.sh}
+  APP_URL: http://localhost:${APP_PORT:-8080}
+  FRONTEND_URL: http://localhost:${APP_PORT:-8080}
+  DB_CONNECTION: pgsql
+  DB_HOST: db
+  DB_PORT: "5432"
+  DB_DATABASE: social_deduction
+  DB_USERNAME: social_deduction
+  DB_PASSWORD: ${DB_PASSWORD:?Задайте DB_PASSWORD в .env}
+  SANCTUM_STATEFUL_DOMAINS: localhost:${APP_PORT:-8080},127.0.0.1:${APP_PORT:-8080},localhost:5173,127.0.0.1:5173
+  SESSION_DRIVER: file
+  SESSION_SECURE_COOKIE: "false"
+  CACHE_STORE: file
+  MAIL_MAILER: smtp
+  MAIL_HOST: mail
+  MAIL_PORT: "1025"
+  MAIL_FROM_ADDRESS: no-reply@example.test
+services:
+  db:
+    image: postgres:18.6-bookworm
+    environment:
+      POSTGRES_DB: social_deduction
+      POSTGRES_USER: social_deduction
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Задайте DB_PASSWORD в .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./infra/postgres-init.sql:/docker-entrypoint-initdb.d/01-test-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U social_deduction -d social_deduction"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  backend:
+    build:
+      context: .
+      dockerfile: infra/backend.Dockerfile
+    environment: *app-env
+    volumes:
+      - app_storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: infra/frontend.Dockerfile
+    ports: ["127.0.0.1:${APP_PORT:-8080}:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+  mail:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:${MAIL_UI_PORT:-8025}:8025"]
+    restart: unless-stopped
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: infra/backend.Dockerfile
+    environment:
+      <<: *app-env
+      APP_ENV: testing
+      DB_DATABASE: social_deduction_test
+      SESSION_DRIVER: array
+      CACHE_STORE: array
+      MAIL_MAILER: array
+      BCRYPT_ROUNDS: "4"
+    command: ["php", "vendor/bin/phpunit", "-c", "phpunit.pgsql.xml", "--testdox"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  postgres_data:
+  app_storage:

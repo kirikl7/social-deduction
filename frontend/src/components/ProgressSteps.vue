@@ -1,0 +1,2 @@
+<script setup>defineProps({step:Number});const names=['Период','Ваши данные','Расходы','Проверка'];</script>
+<template><ol class="steps" aria-label="Этапы расчёта"><li v-for="(name,i) in names" :key="name" :class="{current:step===i+1,done:step>i+1}" :aria-current="step===i+1?'step':undefined"><span class="step-number"><i v-if="step>i+1" class="bi bi-check-lg"></i><template v-else>{{i+1}}</template></span><span>{{name}}</span></li></ol></template>

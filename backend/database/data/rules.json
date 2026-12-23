@@ -1,0 +1,3860 @@
+{
+  "sources": [
+    {
+      "code": "social",
+      "title": "Социальные вычеты: ст. 219 НК РФ",
+      "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/",
+      "description": "Лимиты социальных расходов: 120 000 до 2024 года, 150 000 с 2024 года.",
+      "checked_on": "2026-09-10",
+      "active": true
+    },
+    {
+      "code": "education",
+      "title": "Обучение: подп. 2 п. 1 ст. 219 НК РФ",
+      "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_nv_ob/",
+      "description": "Лица, формы обучения, детский лимит, документы по периодам.",
+      "checked_on": "2026-09-10",
+      "active": true
+    },
+    {
+      "code": "medical",
+      "title": "Медицина: подп. 3 п. 1 ст. 219 НК РФ",
+      "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_nv_pm/",
+      "description": "Лечение, лекарства, ДМС; дорогостоящее лечение вне общего лимита.",
+      "checked_on": "2026-09-11",
+      "active": true
+    },
+    {
+      "code": "insurance",
+      "title": "Страхование: подп. 4 п. 1 ст. 219 НК РФ (2023–2025)",
+      "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_nv_pens/",
+      "description": "Добровольное пенсионное страхование и страхование жизни; условия договора и документы.",
+      "checked_on": "2026-09-11",
+      "active": true
+    },
+    {
+      "code": "sport",
+      "title": "Спорт: подп. 7 п. 1 ст. 219 НК РФ",
+      "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_physical/",
+      "description": "Требования к получателю, услугам и перечню поставщиков соответствующего года.",
+      "checked_on": "2026-09-11",
+      "active": true
+    },
+    {
+      "code": "charity",
+      "title": "Благотворительность: подп. 1 п. 1 ст. 219 НК РФ",
+      "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_nv_blg/",
+      "description": "Федеральный предел 25% облагаемого дохода; региональное увеличение требует проверки.",
+      "checked_on": "2026-09-10",
+      "active": true
+    },
+    {
+      "code": "rates",
+      "title": "НДФЛ: ст. 210, 224, п. 6 ст. 52 НК РФ",
+      "url": "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/",
+      "description": "Основная база, прогрессивная шкала и округление НДФЛ.",
+      "checked_on": "2026-09-10",
+      "active": true
+    },
+    {
+      "code": "code",
+      "title": "Налоговый кодекс: статья 219",
+      "url": "https://nalog.garant.ru/fns/nk/2c2d4c47652499da777b2c19de85035c/",
+      "description": "Текст НК РФ на ресурсе, на который ссылается ФНС. Для истории применяется редакция периода.",
+      "checked_on": "2026-09-11",
+      "active": true
+    }
+  ],
+  "types": [
+    {
+      "code": "education",
+      "name": "Обучение",
+      "description": "Своя учёба и обучение близких.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "self",
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward",
+          "other"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "provider_valid",
+            "label": "Подтверждено право организации или ИП оказывать эти услуги?",
+            "type": "boolean",
+            "hint": "Лицензия; для лично обучающего ИП — сведения ЕГРИП. Для медицины и страхования нужна российская лицензия."
+          },
+          {
+            "key": "foreign_provider",
+            "label": "Обучение в иностранной организации?",
+            "type": "boolean"
+          },
+          {
+            "key": "age",
+            "label": "Возраст получателя на дату оплаты",
+            "type": "number",
+            "when": {
+              "recipient": [
+                "child",
+                "ward",
+                "former_ward",
+                "sibling"
+              ]
+            },
+            "min": 0,
+            "max": 120
+          },
+          {
+            "key": "full_time",
+            "label": "Получатель учится очно?",
+            "type": "boolean",
+            "when": {
+              "recipient": [
+                "child",
+                "ward",
+                "former_ward",
+                "sibling",
+                "spouse"
+              ]
+            }
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    },
+    {
+      "code": "treatment",
+      "name": "Лечение",
+      "description": "Медицинские услуги с кодом 1.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "self",
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward",
+          "other"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "provider_valid",
+            "label": "Подтверждено право организации или ИП оказывать эти услуги?",
+            "type": "boolean",
+            "hint": "Лицензия; для лично обучающего ИП — сведения ЕГРИП. Для медицины и страхования нужна российская лицензия."
+          },
+          {
+            "key": "age",
+            "label": "Возраст получателя на дату оплаты",
+            "type": "number",
+            "when": {
+              "recipient": [
+                "child",
+                "ward",
+                "former_ward"
+              ]
+            },
+            "min": 0,
+            "max": 120
+          },
+          {
+            "key": "full_time",
+            "label": "Получатель учится очно?",
+            "type": "boolean",
+            "when": {
+              "recipient": [
+                "child",
+                "former_ward"
+              ],
+              "params.age": {
+                "gte": 18
+              }
+            }
+          },
+          {
+            "key": "medical_code",
+            "label": "Код в справке об оплате",
+            "type": "select",
+            "options": {
+              "1": "1 — обычное лечение",
+              "2": "2 — дорогостоящее лечение"
+            }
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    },
+    {
+      "code": "expensive_treatment",
+      "name": "Дорогостоящее лечение",
+      "description": "Медицинские услуги с кодом 2.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "self",
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward",
+          "other"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "provider_valid",
+            "label": "Подтверждено право организации или ИП оказывать эти услуги?",
+            "type": "boolean",
+            "hint": "Лицензия; для лично обучающего ИП — сведения ЕГРИП. Для медицины и страхования нужна российская лицензия."
+          },
+          {
+            "key": "age",
+            "label": "Возраст получателя на дату оплаты",
+            "type": "number",
+            "when": {
+              "recipient": [
+                "child",
+                "ward",
+                "former_ward"
+              ]
+            },
+            "min": 0,
+            "max": 120
+          },
+          {
+            "key": "full_time",
+            "label": "Получатель учится очно?",
+            "type": "boolean",
+            "when": {
+              "recipient": [
+                "child",
+                "former_ward"
+              ],
+              "params.age": {
+                "gte": 18
+              }
+            }
+          },
+          {
+            "key": "medical_code",
+            "label": "Код в справке об оплате",
+            "type": "select",
+            "options": {
+              "1": "1 — обычное лечение",
+              "2": "2 — дорогостоящее лечение"
+            }
+          },
+          {
+            "key": "special_funding",
+            "label": "Оплата произведена напрямую из ИИС или выкупных сумм накоплений?",
+            "type": "boolean"
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    },
+    {
+      "code": "medicines",
+      "name": "Лекарства",
+      "description": "Препараты, назначенные врачом.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "self",
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward",
+          "other"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "age",
+            "label": "Возраст получателя на дату оплаты",
+            "type": "number",
+            "when": {
+              "recipient": [
+                "child",
+                "ward",
+                "former_ward"
+              ]
+            },
+            "min": 0,
+            "max": 120
+          },
+          {
+            "key": "full_time",
+            "label": "Получатель учится очно?",
+            "type": "boolean",
+            "when": {
+              "recipient": [
+                "child",
+                "former_ward"
+              ],
+              "params.age": {
+                "gte": 18
+              }
+            }
+          },
+          {
+            "key": "prescribed",
+            "label": "Лекарства назначены лечащим врачом?",
+            "type": "boolean"
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    },
+    {
+      "code": "dms",
+      "name": "Добровольное медицинское страхование",
+      "description": "Взносы по договору ДМС.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "self",
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward",
+          "other"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "provider_valid",
+            "label": "Подтверждено право организации или ИП оказывать эти услуги?",
+            "type": "boolean",
+            "hint": "Лицензия; для лично обучающего ИП — сведения ЕГРИП. Для медицины и страхования нужна российская лицензия."
+          },
+          {
+            "key": "age",
+            "label": "Возраст получателя на дату оплаты",
+            "type": "number",
+            "when": {
+              "recipient": [
+                "child",
+                "ward",
+                "former_ward"
+              ]
+            },
+            "min": 0,
+            "max": 120
+          },
+          {
+            "key": "full_time",
+            "label": "Получатель учится очно?",
+            "type": "boolean",
+            "when": {
+              "recipient": [
+                "child",
+                "former_ward"
+              ],
+              "params.age": {
+                "gte": 18
+              }
+            }
+          },
+          {
+            "key": "medical_only",
+            "label": "Договор предусматривает исключительно оплату медицинских услуг?",
+            "type": "boolean"
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    },
+    {
+      "code": "fitness",
+      "name": "Физкультура и спорт",
+      "description": "Занятия у поставщиков из годового перечня.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "self",
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward",
+          "other"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "age",
+            "label": "Возраст получателя на дату оплаты",
+            "type": "number",
+            "when": {
+              "recipient": [
+                "child",
+                "ward",
+                "former_ward"
+              ]
+            },
+            "min": 0,
+            "max": 120
+          },
+          {
+            "key": "full_time",
+            "label": "Получатель учится очно?",
+            "type": "boolean",
+            "when": {
+              "recipient": [
+                "child"
+              ],
+              "params.age": {
+                "gte": 18
+              }
+            }
+          },
+          {
+            "key": "provider_listed",
+            "label": "Организация или ИП есть в перечне Минспорта за выбранный год?",
+            "type": "boolean"
+          },
+          {
+            "key": "service_listed",
+            "label": "Услуга входит в правительственный перечень?",
+            "type": "boolean"
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    },
+    {
+      "code": "charity",
+      "name": "Благотворительность",
+      "description": "Пожертвования соответствующим организациям.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "organization"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "organization_eligible",
+            "label": "Получатель относится к организациям из подп. 1 п. 1 ст. 219 НК РФ?",
+            "type": "boolean",
+            "hint": "Благотворительные и определённые НКО, религиозные организации. Помощь физлицу не подходит."
+          },
+          {
+            "key": "direct_donation",
+            "label": "Пожертвование передано непосредственно организации?",
+            "type": "boolean"
+          },
+          {
+            "key": "no_benefit",
+            "label": "Вы не получаете товары, услуги или другую выгоду взамен?",
+            "type": "boolean"
+          },
+          {
+            "key": "regional_increase",
+            "label": "Планируете применить повышенный региональный предел?",
+            "type": "boolean"
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    },
+    {
+      "code": "pension_insurance",
+      "name": "Пенсионное страхование",
+      "description": "Добровольное пенсионное страхование у страховщика.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "self",
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward",
+          "other"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "provider_valid",
+            "label": "Подтверждено право организации или ИП оказывать эти услуги?",
+            "type": "boolean",
+            "hint": "Лицензия; для лично обучающего ИП — сведения ЕГРИП. Для медицины и страхования нужна российская лицензия."
+          },
+          {
+            "key": "disabled_child",
+            "label": "Ребёнок имеет инвалидность?",
+            "type": "boolean",
+            "when": {
+              "recipient": [
+                "child",
+                "ward"
+              ]
+            }
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    },
+    {
+      "code": "life_insurance",
+      "name": "Страхование жизни",
+      "description": "Добровольное страхование жизни на срок от 5 лет.",
+      "active": true,
+      "form_schema": {
+        "recipients": [
+          "self",
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward",
+          "other"
+        ],
+        "questions": [
+          {
+            "key": "own_funds",
+            "label": "Оплачено вашими средствами, без возмещения работодателем, маткапитала и целевых выплат?",
+            "type": "boolean"
+          },
+          {
+            "key": "provider_valid",
+            "label": "Подтверждено право организации или ИП оказывать эти услуги?",
+            "type": "boolean",
+            "hint": "Лицензия; для лично обучающего ИП — сведения ЕГРИП. Для медицины и страхования нужна российская лицензия."
+          },
+          {
+            "key": "contract_years",
+            "label": "Срок договора в годах",
+            "type": "number",
+            "min": 1,
+            "max": 100
+          },
+          {
+            "key": "beneficiary_valid",
+            "label": "Все выгодоприобретатели: вы, супруг, родители или дети?",
+            "type": "boolean",
+            "hint": "Банк как выгодоприобретатель не даёт права на этот вычет."
+          },
+          {
+            "key": "special_case",
+            "label": "Есть особые обстоятельства, требующие проверки?",
+            "type": "boolean",
+            "hint": "Например: недееспособность получателя, смешанный страховой договор, расчёты через специальные накопления или спорный статус родства."
+          }
+        ]
+      }
+    }
+  ],
+  "periods": [
+    {
+      "year": 2023,
+      "name": "2023 год",
+      "source": "rates",
+      "active": true,
+      "brackets": [
+        {
+          "lower_bound": "0",
+          "upper_bound": "5000000",
+          "rate_bps": 1300
+        },
+        {
+          "lower_bound": "5000000",
+          "upper_bound": null,
+          "rate_bps": 1500
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "name": "2024 год",
+      "source": "rates",
+      "active": true,
+      "brackets": [
+        {
+          "lower_bound": "0",
+          "upper_bound": "5000000",
+          "rate_bps": 1300
+        },
+        {
+          "lower_bound": "5000000",
+          "upper_bound": null,
+          "rate_bps": 1500
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "name": "2025 год",
+      "source": "rates",
+      "active": true,
+      "brackets": [
+        {
+          "lower_bound": "0",
+          "upper_bound": "2400000",
+          "rate_bps": 1300
+        },
+        {
+          "lower_bound": "2400000",
+          "upper_bound": "5000000",
+          "rate_bps": 1500
+        },
+        {
+          "lower_bound": "5000000",
+          "upper_bound": "20000000",
+          "rate_bps": 1800
+        },
+        {
+          "lower_bound": "20000000",
+          "upper_bound": "50000000",
+          "rate_bps": 2000
+        },
+        {
+          "lower_bound": "50000000",
+          "upper_bound": null,
+          "rate_bps": 2200
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "code": "social",
+      "name": "Общий социальный лимит",
+      "method": "shared",
+      "amount": "120000.00",
+      "percentage_bps": null,
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "social"
+    },
+    {
+      "code": "child_education",
+      "name": "Обучение одного ребёнка",
+      "method": "per_recipient",
+      "amount": "50000.00",
+      "percentage_bps": null,
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "charity",
+      "name": "Благотворительность",
+      "method": "income_share",
+      "amount": null,
+      "percentage_bps": 2500,
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "charity"
+    },
+    {
+      "code": "expensive",
+      "name": "Дорогостоящее лечение",
+      "method": "unlimited",
+      "amount": null,
+      "percentage_bps": null,
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "social",
+      "name": "Общий социальный лимит",
+      "method": "shared",
+      "amount": "150000.00",
+      "percentage_bps": null,
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "social"
+    },
+    {
+      "code": "child_education",
+      "name": "Обучение одного ребёнка",
+      "method": "per_recipient",
+      "amount": "110000.00",
+      "percentage_bps": null,
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "charity",
+      "name": "Благотворительность",
+      "method": "income_share",
+      "amount": null,
+      "percentage_bps": 2500,
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "charity"
+    },
+    {
+      "code": "expensive",
+      "name": "Дорогостоящее лечение",
+      "method": "unlimited",
+      "amount": null,
+      "percentage_bps": null,
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    }
+  ],
+  "rules": [
+    {
+      "code": "education_2023_0",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "education_2023_1",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child",
+        "former_ward"
+      ],
+      "limit_group": "child_education",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Возраст должен быть менее 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для этого получателя нужна очная форма."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "education_2023_2",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "child_education",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна очная форма."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "education_2023_3",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "sibling"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Брат или сестра должны быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна очная форма."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "treatment_2023_0",
+      "deduction_type": "treatment",
+      "name": "Лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "1",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "treatment_2023_1",
+      "deduction_type": "treatment",
+      "name": "Лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "1",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "treatment_2023_2",
+      "deduction_type": "treatment",
+      "name": "Лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "1",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "expensive_treatment_2023_0",
+      "deduction_type": "expensive_treatment",
+      "name": "Дорогостоящее лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "expensive",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "2",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.special_funding",
+          "operator": "eq",
+          "value": false,
+          "message": "Специальный источник оплаты исключает повторный социальный вычет."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "expensive_treatment_2023_1",
+      "deduction_type": "expensive_treatment",
+      "name": "Дорогостоящее лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "expensive",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "2",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.special_funding",
+          "operator": "eq",
+          "value": false,
+          "message": "Специальный источник оплаты исключает повторный социальный вычет."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "expensive_treatment_2023_2",
+      "deduction_type": "expensive_treatment",
+      "name": "Дорогостоящее лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "expensive",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "2",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.special_funding",
+          "operator": "eq",
+          "value": false,
+          "message": "Специальный источник оплаты исключает повторный социальный вычет."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "medicines_2023_0",
+      "deduction_type": "medicines",
+      "name": "Лекарства",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.prescribed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно назначение лечащего врача."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "medicines_2023_1",
+      "deduction_type": "medicines",
+      "name": "Лекарства",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.prescribed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно назначение лечащего врача."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "medicines_2023_2",
+      "deduction_type": "medicines",
+      "name": "Лекарства",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.prescribed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно назначение лечащего врача."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "dms_2023_0",
+      "deduction_type": "dms",
+      "name": "Добровольное медицинское страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_only",
+          "operator": "eq",
+          "value": true,
+          "message": "Договор должен оплачивать исключительно медицинские услуги."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "dms_2023_1",
+      "deduction_type": "dms",
+      "name": "Добровольное медицинское страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_only",
+          "operator": "eq",
+          "value": true,
+          "message": "Договор должен оплачивать исключительно медицинские услуги."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "dms_2023_2",
+      "deduction_type": "dms",
+      "name": "Добровольное медицинское страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_only",
+          "operator": "eq",
+          "value": true,
+          "message": "Договор должен оплачивать исключительно медицинские услуги."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "fitness_2023_0",
+      "deduction_type": "fitness",
+      "name": "Физкультура и спорт",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужен поставщик из перечня соответствующего года."
+        },
+        {
+          "path": "params.service_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Услуга должна входить в утверждённый перечень."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "sport"
+    },
+    {
+      "code": "fitness_2023_1",
+      "deduction_type": "fitness",
+      "name": "Физкультура и спорт",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужен поставщик из перечня соответствующего года."
+        },
+        {
+          "path": "params.service_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Услуга должна входить в утверждённый перечень."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "sport"
+    },
+    {
+      "code": "fitness_2023_2",
+      "deduction_type": "fitness",
+      "name": "Физкультура и спорт",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужен поставщик из перечня соответствующего года."
+        },
+        {
+          "path": "params.service_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Услуга должна входить в утверждённый перечень."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "sport"
+    },
+    {
+      "code": "charity_2023_0",
+      "deduction_type": "charity",
+      "name": "Благотворительность",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "organization"
+      ],
+      "limit_group": "charity",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.organization_eligible",
+          "operator": "eq",
+          "value": true,
+          "message": "Получатель не входит в предусмотренный перечень организаций."
+        },
+        {
+          "path": "params.direct_donation",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно прямое пожертвование соответствующей организации."
+        },
+        {
+          "path": "params.no_benefit",
+          "operator": "eq",
+          "value": true,
+          "message": "Пожертвование не должно предполагать встречную выгоду."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "charity"
+    },
+    {
+      "code": "pension_insurance_2023_0",
+      "deduction_type": "pension_insurance",
+      "name": "Пенсионное страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "insurance"
+    },
+    {
+      "code": "pension_insurance_2023_1",
+      "deduction_type": "pension_insurance",
+      "name": "Пенсионное страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child",
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.disabled_child",
+          "operator": "eq",
+          "value": true,
+          "message": "Для пенсионного страхования ребёнка требуется инвалидность."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "insurance"
+    },
+    {
+      "code": "life_insurance_2023_0",
+      "deduction_type": "life_insurance",
+      "name": "Страхование жизни",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent",
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.contract_years",
+          "operator": "gte",
+          "value": 5,
+          "message": "Договор страхования жизни должен быть заключён минимум на 5 лет."
+        },
+        {
+          "path": "params.beneficiary_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Состав выгодоприобретателей не соответствует условиям вычета."
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "insurance"
+    },
+    {
+      "code": "education_2024_0",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "education_2024_1",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child",
+        "former_ward"
+      ],
+      "limit_group": "child_education",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Возраст должен быть менее 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для этого получателя нужна очная форма."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "education_2024_2",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "child_education",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна очная форма."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "education_2024_3",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "sibling"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Брат или сестра должны быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна очная форма."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "education_2024_4",
+      "deduction_type": "education",
+      "name": "Обучение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "spouse"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для супруга нужна очная форма."
+        },
+        {
+          "path": "params.foreign_provider",
+          "operator": "in",
+          "value": [
+            true,
+            false
+          ],
+          "message": "Уточните, находится ли образовательная организация за рубежом."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "education"
+    },
+    {
+      "code": "treatment_2024_0",
+      "deduction_type": "treatment",
+      "name": "Лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "1",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "treatment_2024_1",
+      "deduction_type": "treatment",
+      "name": "Лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "1",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "treatment_2024_2",
+      "deduction_type": "treatment",
+      "name": "Лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "1",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "expensive_treatment_2024_0",
+      "deduction_type": "expensive_treatment",
+      "name": "Дорогостоящее лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "expensive",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "2",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.special_funding",
+          "operator": "eq",
+          "value": false,
+          "message": "Специальный источник оплаты исключает повторный социальный вычет."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "expensive_treatment_2024_1",
+      "deduction_type": "expensive_treatment",
+      "name": "Дорогостоящее лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "expensive",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "2",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.special_funding",
+          "operator": "eq",
+          "value": false,
+          "message": "Специальный источник оплаты исключает повторный социальный вычет."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "expensive_treatment_2024_2",
+      "deduction_type": "expensive_treatment",
+      "name": "Дорогостоящее лечение",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "expensive",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "2",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.special_funding",
+          "operator": "eq",
+          "value": false,
+          "message": "Специальный источник оплаты исключает повторный социальный вычет."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "medicines_2024_0",
+      "deduction_type": "medicines",
+      "name": "Лекарства",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.prescribed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно назначение лечащего врача."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "medicines_2024_1",
+      "deduction_type": "medicines",
+      "name": "Лекарства",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.prescribed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно назначение лечащего врача."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "medicines_2024_2",
+      "deduction_type": "medicines",
+      "name": "Лекарства",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.prescribed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно назначение лечащего врача."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "dms_2024_0",
+      "deduction_type": "dms",
+      "name": "Добровольное медицинское страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_only",
+          "operator": "eq",
+          "value": true,
+          "message": "Договор должен оплачивать исключительно медицинские услуги."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "dms_2024_1",
+      "deduction_type": "dms",
+      "name": "Добровольное медицинское страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_only",
+          "operator": "eq",
+          "value": true,
+          "message": "Договор должен оплачивать исключительно медицинские услуги."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "dms_2024_2",
+      "deduction_type": "dms",
+      "name": "Добровольное медицинское страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_only",
+          "operator": "eq",
+          "value": true,
+          "message": "Договор должен оплачивать исключительно медицинские услуги."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical"
+    },
+    {
+      "code": "fitness_2024_0",
+      "deduction_type": "fitness",
+      "name": "Физкультура и спорт",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужен поставщик из перечня соответствующего года."
+        },
+        {
+          "path": "params.service_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Услуга должна входить в утверждённый перечень."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "sport"
+    },
+    {
+      "code": "fitness_2024_1",
+      "deduction_type": "fitness",
+      "name": "Физкультура и спорт",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужен поставщик из перечня соответствующего года."
+        },
+        {
+          "path": "params.service_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Услуга должна входить в утверждённый перечень."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "После 18 лет нужна очная форма обучения.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "sport"
+    },
+    {
+      "code": "fitness_2024_2",
+      "deduction_type": "fitness",
+      "name": "Физкультура и спорт",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужен поставщик из перечня соответствующего года."
+        },
+        {
+          "path": "params.service_listed",
+          "operator": "eq",
+          "value": true,
+          "message": "Услуга должна входить в утверждённый перечень."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 18,
+          "message": "Подопечный должен быть младше 18 лет."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "sport"
+    },
+    {
+      "code": "charity_2024_0",
+      "deduction_type": "charity",
+      "name": "Благотворительность",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "organization"
+      ],
+      "limit_group": "charity",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.organization_eligible",
+          "operator": "eq",
+          "value": true,
+          "message": "Получатель не входит в предусмотренный перечень организаций."
+        },
+        {
+          "path": "params.direct_donation",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно прямое пожертвование соответствующей организации."
+        },
+        {
+          "path": "params.no_benefit",
+          "operator": "eq",
+          "value": true,
+          "message": "Пожертвование не должно предполагать встречную выгоду."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "charity"
+    },
+    {
+      "code": "pension_insurance_2024_0",
+      "deduction_type": "pension_insurance",
+      "name": "Пенсионное страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "insurance"
+    },
+    {
+      "code": "pension_insurance_2024_1",
+      "deduction_type": "pension_insurance",
+      "name": "Пенсионное страхование",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "child",
+        "ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.disabled_child",
+          "operator": "eq",
+          "value": true,
+          "message": "Для пенсионного страхования ребёнка требуется инвалидность."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "insurance"
+    },
+    {
+      "code": "life_insurance_2024_0",
+      "deduction_type": "life_insurance",
+      "name": "Страхование жизни",
+      "description": "Условия и предел применяются к расходам указанного налогового периода.",
+      "recipients": [
+        "self",
+        "spouse",
+        "parent",
+        "child"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.contract_years",
+          "operator": "gte",
+          "value": 5,
+          "message": "Договор страхования жизни должен быть заключён минимум на 5 лет."
+        },
+        {
+          "path": "params.beneficiary_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Состав выгодоприобретателей не соответствует условиям вычета."
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "insurance"
+    },
+    {
+      "code": "treatment_2023_former_ward",
+      "deduction_type": "treatment",
+      "name": "Лечение: бывший подопечный",
+      "description": "Отдельная проверка права после прекращения опеки; автоматический возврат по этой ситуации не обещается.",
+      "recipients": [
+        "former_ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "1",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для бывшего подопечного необходимо подтвердить очное обучение.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical",
+      "review_message": "Для расходов на бывшего подопечного проверьте документы об опеке и применимую редакцию подп. 3 п. 1 ст. 219 НК РФ за выбранный год. В этой версии такой расход требует отдельной проверки и пока не включается в сумму."
+    },
+    {
+      "code": "expensive_treatment_2023_former_ward",
+      "deduction_type": "expensive_treatment",
+      "name": "Дорогостоящее лечение: бывший подопечный",
+      "description": "Отдельная проверка права после прекращения опеки; автоматический возврат по этой ситуации не обещается.",
+      "recipients": [
+        "former_ward"
+      ],
+      "limit_group": "expensive",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "2",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.special_funding",
+          "operator": "eq",
+          "value": false,
+          "message": "Специальный источник оплаты исключает повторный социальный вычет."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для бывшего подопечного необходимо подтвердить очное обучение.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical",
+      "review_message": "Для расходов на бывшего подопечного проверьте документы об опеке и применимую редакцию подп. 3 п. 1 ст. 219 НК РФ за выбранный год. В этой версии такой расход требует отдельной проверки и пока не включается в сумму."
+    },
+    {
+      "code": "medicines_2023_former_ward",
+      "deduction_type": "medicines",
+      "name": "Лекарства: бывший подопечный",
+      "description": "Отдельная проверка права после прекращения опеки; автоматический возврат по этой ситуации не обещается.",
+      "recipients": [
+        "former_ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.prescribed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно назначение лечащего врача."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для бывшего подопечного необходимо подтвердить очное обучение.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical",
+      "review_message": "Для расходов на бывшего подопечного проверьте документы об опеке и применимую редакцию подп. 3 п. 1 ст. 219 НК РФ за выбранный год. В этой версии такой расход требует отдельной проверки и пока не включается в сумму."
+    },
+    {
+      "code": "dms_2023_former_ward",
+      "deduction_type": "dms",
+      "name": "Добровольное медицинское страхование: бывший подопечный",
+      "description": "Отдельная проверка права после прекращения опеки; автоматический возврат по этой ситуации не обещается.",
+      "recipients": [
+        "former_ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_only",
+          "operator": "eq",
+          "value": true,
+          "message": "Договор должен оплачивать исключительно медицинские услуги."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для бывшего подопечного необходимо подтвердить очное обучение.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2023,
+      "end_year": 2023,
+      "active": true,
+      "source": "medical",
+      "review_message": "Для расходов на бывшего подопечного проверьте документы об опеке и применимую редакцию подп. 3 п. 1 ст. 219 НК РФ за выбранный год. В этой версии такой расход требует отдельной проверки и пока не включается в сумму."
+    },
+    {
+      "code": "treatment_2024_former_ward",
+      "deduction_type": "treatment",
+      "name": "Лечение: бывший подопечный",
+      "description": "Отдельная проверка права после прекращения опеки; автоматический возврат по этой ситуации не обещается.",
+      "recipients": [
+        "former_ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "1",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для бывшего подопечного необходимо подтвердить очное обучение.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical",
+      "review_message": "Для расходов на бывшего подопечного проверьте документы об опеке и применимую редакцию подп. 3 п. 1 ст. 219 НК РФ за выбранный год. В этой версии такой расход требует отдельной проверки и пока не включается в сумму."
+    },
+    {
+      "code": "expensive_treatment_2024_former_ward",
+      "deduction_type": "expensive_treatment",
+      "name": "Дорогостоящее лечение: бывший подопечный",
+      "description": "Отдельная проверка права после прекращения опеки; автоматический возврат по этой ситуации не обещается.",
+      "recipients": [
+        "former_ward"
+      ],
+      "limit_group": "expensive",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_code",
+          "operator": "eq",
+          "value": "2",
+          "message": "Выберите категорию, соответствующую коду в медицинской справке."
+        },
+        {
+          "path": "params.special_funding",
+          "operator": "eq",
+          "value": false,
+          "message": "Специальный источник оплаты исключает повторный социальный вычет."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для бывшего подопечного необходимо подтвердить очное обучение.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical",
+      "review_message": "Для расходов на бывшего подопечного проверьте документы об опеке и применимую редакцию подп. 3 п. 1 ст. 219 НК РФ за выбранный год. В этой версии такой расход требует отдельной проверки и пока не включается в сумму."
+    },
+    {
+      "code": "medicines_2024_former_ward",
+      "deduction_type": "medicines",
+      "name": "Лекарства: бывший подопечный",
+      "description": "Отдельная проверка права после прекращения опеки; автоматический возврат по этой ситуации не обещается.",
+      "recipients": [
+        "former_ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.prescribed",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужно назначение лечащего врача."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для бывшего подопечного необходимо подтвердить очное обучение.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical",
+      "review_message": "Для расходов на бывшего подопечного проверьте документы об опеке и применимую редакцию подп. 3 п. 1 ст. 219 НК РФ за выбранный год. В этой версии такой расход требует отдельной проверки и пока не включается в сумму."
+    },
+    {
+      "code": "dms_2024_former_ward",
+      "deduction_type": "dms",
+      "name": "Добровольное медицинское страхование: бывший подопечный",
+      "description": "Отдельная проверка права после прекращения опеки; автоматический возврат по этой ситуации не обещается.",
+      "recipients": [
+        "former_ward"
+      ],
+      "limit_group": "social",
+      "conditions": [
+        {
+          "path": "params.own_funds",
+          "operator": "eq",
+          "value": true,
+          "message": "Нужна оплата собственными средствами."
+        },
+        {
+          "path": "params.provider_valid",
+          "operator": "eq",
+          "value": true,
+          "message": "Право поставщика оказывать услуги не подтверждено."
+        },
+        {
+          "path": "params.medical_only",
+          "operator": "eq",
+          "value": true,
+          "message": "Договор должен оплачивать исключительно медицинские услуги."
+        },
+        {
+          "path": "params.age",
+          "operator": "lt",
+          "value": 24,
+          "message": "Ребёнок должен быть младше 24 лет."
+        },
+        {
+          "path": "params.full_time",
+          "operator": "eq",
+          "value": true,
+          "message": "Для бывшего подопечного необходимо подтвердить очное обучение.",
+          "when": {
+            "params.age": {
+              "gte": 18
+            }
+          }
+        }
+      ],
+      "start_year": 2024,
+      "end_year": 2025,
+      "active": true,
+      "source": "medical",
+      "review_message": "Для расходов на бывшего подопечного проверьте документы об опеке и применимую редакцию подп. 3 п. 1 ст. 219 НК РФ за выбранный год. В этой версии такой расход требует отдельной проверки и пока не включается в сумму."
+    }
+  ],
+  "documents": [
+    {
+      "code": "declaration",
+      "name": "Декларация 3-НДФЛ или заявление на вычет",
+      "description": "При обычном порядке заполните 3-НДФЛ. Упрощённый порядок доступен не для всех годов и расходов: используйте его только при наличии подходящего заявления в ЛК ФНС.",
+      "source": "social",
+      "active": true
+    },
+    {
+      "code": "income",
+      "name": "Сведения о доходах и удержанном НДФЛ",
+      "description": "Сверьте доходы, уже применённые вычеты и налог со справкой работодателя или ЛК ФНС.",
+      "source": "rates",
+      "active": true
+    },
+    {
+      "code": "education_new",
+      "name": "Справка об оплате образовательных услуг",
+      "description": "Для расходов с 2024 года. При наличии переданных сведений в ЛК ФНС повторная справка не нужна.",
+      "source": "education",
+      "active": true
+    },
+    {
+      "code": "medical_new",
+      "name": "Справка об оплате медицинских услуг",
+      "description": "Для расходов с 2024 года; проверьте код 1 или 2. При передаче сведений в ФНС бумажная справка может не потребоваться.",
+      "source": "medical",
+      "active": true
+    },
+    {
+      "code": "medical_old",
+      "name": "Справка об оплате медицинских услуг (расходы 2023 года)",
+      "description": "Получите в медорганизации справку с кодом лечения.",
+      "source": "medical",
+      "active": true
+    },
+    {
+      "code": "sport_new",
+      "name": "Справка об оплате физкультурно-оздоровительных услуг",
+      "description": "Для расходов с 2024 года; проверьте сведения в личном кабинете ФНС.",
+      "source": "sport",
+      "active": true
+    },
+    {
+      "code": "insurance_new",
+      "name": "Справка об уплате страховых взносов",
+      "description": "Для расходов с 2024 года; выдаёт страховая организация.",
+      "source": "insurance",
+      "active": true
+    },
+    {
+      "code": "contract",
+      "name": "Договор с поставщиком и подтверждение его статуса",
+      "description": "Для расходов 2023 года; реквизиты лицензии, если требуются, могут быть указаны в договоре.",
+      "source": "social",
+      "active": true
+    },
+    {
+      "code": "payment",
+      "name": "Платёжные документы",
+      "description": "Чеки, банковские выписки или платёжные поручения на понесённые расходы.",
+      "source": "social",
+      "active": true
+    },
+    {
+      "code": "prescription",
+      "name": "Назначение врача",
+      "description": "Рецепт или медицинская документация, подтверждающая назначение препаратов.",
+      "source": "medical",
+      "active": true
+    },
+    {
+      "code": "relationship",
+      "name": "Документы о родстве или опеке (при необходимости)",
+      "description": "Подготовьте для проверки сведений; для новой унифицированной справки не означают обязательную повторную подачу.",
+      "source": "social",
+      "active": true
+    },
+    {
+      "code": "full_time",
+      "name": "Подтверждение очного обучения (при необходимости)",
+      "description": "Справка об очной форме или соответствующая запись в договоре, когда условие относится к вашей ситуации.",
+      "source": "education",
+      "active": true
+    },
+    {
+      "code": "donation",
+      "name": "Документы о пожертвовании",
+      "description": "Платёжный документ, договор/соглашение и сведения о статусе организации.",
+      "source": "charity",
+      "active": true
+    },
+    {
+      "code": "foreign_education",
+      "name": "Документы иностранной образовательной организации",
+      "description": "Статус организации, договор, платежи и перевод на русский язык в необходимых случаях.",
+      "source": "education",
+      "active": true
+    }
+  ],
+  "mappings": [
+    {
+      "deduction_type": "education",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "education",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "education",
+      "document": "relationship",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "recipient": [
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "education",
+      "document": "full_time",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "params.full_time": [
+          true
+        ],
+        "recipient": [
+          "child",
+          "spouse",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "education",
+      "document": "education_new",
+      "start_year": 2024,
+      "end_year": 2025,
+      "conditions": {
+        "params.foreign_provider": [
+          false
+        ]
+      }
+    },
+    {
+      "deduction_type": "education",
+      "document": "foreign_education",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "params.foreign_provider": [
+          true
+        ]
+      }
+    },
+    {
+      "deduction_type": "education",
+      "document": "contract",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "education",
+      "document": "payment",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "treatment",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "treatment",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "treatment",
+      "document": "relationship",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "recipient": [
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "treatment",
+      "document": "full_time",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "params.full_time": [
+          true
+        ],
+        "recipient": [
+          "child",
+          "spouse",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "treatment",
+      "document": "medical_new",
+      "start_year": 2024,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "treatment",
+      "document": "medical_old",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "treatment",
+      "document": "contract",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "expensive_treatment",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "expensive_treatment",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "expensive_treatment",
+      "document": "relationship",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "recipient": [
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "expensive_treatment",
+      "document": "full_time",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "params.full_time": [
+          true
+        ],
+        "recipient": [
+          "child",
+          "spouse",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "expensive_treatment",
+      "document": "medical_new",
+      "start_year": 2024,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "expensive_treatment",
+      "document": "medical_old",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "expensive_treatment",
+      "document": "contract",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "medicines",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "medicines",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "medicines",
+      "document": "relationship",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "recipient": [
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "medicines",
+      "document": "prescription",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "medicines",
+      "document": "payment",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "dms",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "dms",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "dms",
+      "document": "relationship",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "recipient": [
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "dms",
+      "document": "full_time",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "params.full_time": [
+          true
+        ],
+        "recipient": [
+          "child",
+          "spouse",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "dms",
+      "document": "insurance_new",
+      "start_year": 2024,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "dms",
+      "document": "contract",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "dms",
+      "document": "payment",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "fitness",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "fitness",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "fitness",
+      "document": "relationship",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "recipient": [
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "fitness",
+      "document": "full_time",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "params.full_time": [
+          true
+        ],
+        "recipient": [
+          "child",
+          "spouse",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "fitness",
+      "document": "sport_new",
+      "start_year": 2024,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "fitness",
+      "document": "contract",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "fitness",
+      "document": "payment",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "charity",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "charity",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "charity",
+      "document": "donation",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "pension_insurance",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "pension_insurance",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "pension_insurance",
+      "document": "relationship",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "recipient": [
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "pension_insurance",
+      "document": "insurance_new",
+      "start_year": 2024,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "pension_insurance",
+      "document": "contract",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "pension_insurance",
+      "document": "payment",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "life_insurance",
+      "document": "declaration",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "life_insurance",
+      "document": "income",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "life_insurance",
+      "document": "relationship",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "recipient": [
+          "child",
+          "spouse",
+          "parent",
+          "sibling",
+          "ward",
+          "former_ward"
+        ]
+      }
+    },
+    {
+      "deduction_type": "life_insurance",
+      "document": "insurance_new",
+      "start_year": 2024,
+      "end_year": 2025,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "life_insurance",
+      "document": "contract",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "life_insurance",
+      "document": "payment",
+      "start_year": 2023,
+      "end_year": 2023,
+      "conditions": {}
+    },
+    {
+      "deduction_type": "medicines",
+      "document": "full_time",
+      "start_year": 2023,
+      "end_year": 2025,
+      "conditions": {
+        "params.full_time": [
+          true
+        ],
+        "recipient": [
+          "child",
+          "former_ward"
+        ]
+      }
+    }
+  ],
+  "articles": [
+    {
+      "slug": "how-it-works",
+      "title": "Что возвращает налоговый вычет",
+      "body": "Социальный вычет уменьшает налоговую базу за год оплаты расходов. Возврат зависит от дохода, уплаченного НДФЛ и уже применённых вычетов. Укажите основную налоговую базу: например, зарплату. Дивиденды, проценты по вкладам и специальные выплаты требуют отдельного анализа.\n\nСервис показывает предварительную оценку и причины ограничений. Решение о предоставлении вычета принимает налоговый орган.",
+      "source": "rates",
+      "active": true
+    },
+    {
+      "slug": "limits",
+      "title": "Как расходы делят общий лимит",
+      "body": "Обучение для себя, обычное лечение, лекарства, ДМС, спорт и соответствующее страхование используют общий годовой предел. До 2024 года он составлял 120 000 рублей, с 2024 года — 150 000 рублей.\n\nОбучение детей рассчитывается отдельно по каждому ребёнку с учётом обоих родителей. Дорогостоящее лечение с кодом 2 не расходует общий предел. Неиспользованный остаток социального вычета на другой год не переносится.",
+      "source": "social",
+      "active": true
+    },
+    {
+      "slug": "documents",
+      "title": "Как подготовить документы",
+      "body": "Для ряда расходов с 2024 года введены унифицированные справки об оплате. Если организация передала сведения и они появились в личном кабинете ФНС, повторная подача справки может не требоваться. Для лекарств сохраняются документы о назначении и оплате, для благотворительности — подтверждения пожертвования.\n\nВ результате расчёта появится персональный чек-лист. Отмечайте подготовленные позиции; документы остаются у вас.",
+      "source": "social",
+      "active": true
+    }
+  ]
+}
